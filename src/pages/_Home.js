@@ -1,6 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Logo from "../image/Logo.png"
+import React from "react";
+import { Link } from "react-router-dom";
+import Logo from "../image/Logo.png";
 
 function Home() {
   return (
@@ -9,7 +9,9 @@ function Home() {
         <div className="hero-content">
           <h1>지구를 위한 작은 실천</h1>
           <p className="hero-subtitle">더 이상 버리지 마세요, 새로운 가치를 만들어요</p>
-          <Link to="/contact" className="cta-button">지금 시작하기</Link>
+          <Link to="/contact" className="cta-button">
+            지금 시작하기
+          </Link>
         </div>
       </section>
 
@@ -68,7 +70,11 @@ function Home() {
           <div className="impact-content">
             <div className="impact-text">
               <h3>함께 만드는 변화</h3>
-              <p>MintiZ와 함께하는 모든 순간이<br/>지구를 위한 소중한 발걸음이 됩니다</p>
+              <p>
+                MintiZ와 함께하는 모든 순간이
+                <br />
+                지구를 위한 소중한 발걸음이 됩니다
+              </p>
               <img src={Logo} alt="MintiZ Logo" className="logo-home-image" />
             </div>
           </div>
@@ -78,4 +84,4 @@ function Home() {
   );
 }
 
-export default Home; 
+export default Home;

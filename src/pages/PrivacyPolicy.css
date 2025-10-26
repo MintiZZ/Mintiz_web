@@ -143,9 +143,15 @@
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 @keyframes pulse {
@@ -371,6 +377,7 @@
     position: relative;
     height: auto;
     flex: none;
+    width: 100%;
   }
 }
 
@@ -405,4 +412,4 @@
 
 .policy-sidebar::-webkit-scrollbar-thumb:hover {
   background: #555;
-} 
+}
