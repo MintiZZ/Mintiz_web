@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import Header from "../../components/Header";
 import ScrollDownIcon from "../../image/scroll-down.svg";
 import CircularFashion from "./CircularFashion";
 import NewBeginnings from "./NewBeginnings";
 import CircularJourney from "./CircularJourney";
+import TogetherInChange from "./TogetherInChange";
 
 function Home() {
   const [scrollY, setScrollY] = useState(0);
@@ -33,7 +33,6 @@ function Home() {
 
   return (
     <>
-      <Header />
       <div className="relative flex min-h-svh flex-col overflow-hidden text-white">
         <motion.div
           className="parallax-container parallax-bg absolute inset-0 bg-[url(/src/image/Hero_bg.webp)] bg-cover bg-center bg-no-repeat"
@@ -126,6 +125,7 @@ function Home() {
         <CircularFashion />
         <NewBeginnings />
         <CircularJourney />
+        <TogetherInChange />
       </main>
     </>
   );

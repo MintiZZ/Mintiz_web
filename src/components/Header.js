@@ -62,7 +62,7 @@ function Header() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 px-[20px] py-[16px] transition-all duration-300 ease-out md:py-[20px] ${
+      className={`fixed left-0 right-0 top-0 z-[1000] px-[20px] py-[16px] transition-all duration-300 ease-out md:py-[20px] ${
         isScrolled ? "bg-[#2B2D30]/95 shadow-lg backdrop-blur-md" : "bg-transparent"
       }`}
     >

@@ -4,16 +4,12 @@ import CircularFashionImage from "../../image/circular-fashion.svg";
 
 function CircularFashion() {
   const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false });
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.2,
-      },
     },
   };
 
@@ -22,10 +18,6 @@ function CircularFashion() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      },
     },
   };
 
@@ -34,10 +26,6 @@ function CircularFashion() {
     visible: {
       opacity: 1,
       scale: 1,
-      transition: {
-        duration: 1,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      },
     },
   };
 

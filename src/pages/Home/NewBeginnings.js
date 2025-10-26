@@ -6,15 +6,17 @@ import HandshakeImage from "../../image/ico_handshake.svg";
 
 function NewBeginnings() {
   const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const cardsRef = React.useRef(null);
+  const isInView = useInView(ref, { once: false });
+  const isCardsInView = useInView(cardsRef, { once: false });
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
+        staggerChildren: 0.1,
+        delayChildren: 0.15,
       },
     },
   };
@@ -25,7 +27,7 @@ function NewBeginnings() {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.8,
+        duration: 0.5,
         ease: [0.25, 0.46, 0.45, 0.94],
       },
     },
@@ -37,7 +39,7 @@ function NewBeginnings() {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
+        duration: 0.4,
         ease: [0.25, 0.46, 0.45, 0.94],
       },
     },
@@ -66,10 +68,11 @@ function NewBeginnings() {
           </motion.div>
 
           <motion.div
+            ref={cardsRef}
             className="grid gap-[20px] md:grid-cols-3 md:gap-[30px]"
             variants={containerVariants}
             initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
+            animate={isCardsInView ? "visible" : "hidden"}
           >
             {/* Card 1 - Revived Clothes */}
             <motion.div

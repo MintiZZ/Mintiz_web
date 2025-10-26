@@ -269,58 +269,60 @@ b. 행태정보 수집 방법 : 이용자가 서비스를 실행할 때 자동 �
   };
 
   return (
-    <div className="privacy-policy-container">
-      <div className="privacy-policy-header">
-        <div className="header-icon-container">
-          <FaShieldAlt className="shield-icon" />
-          <div className="pulse-ring"></div>
-        </div>
-        <h1>개인정보처리방침</h1>
-        <p className="header-subtitle">고객님의 개인정보 보호를 최우선으로 생각합니다</p>
-      </div>
-
-      <div className="privacy-policy-content">
-        <aside className="policy-sidebar">
-          <div className="search-container">
-            <FaSearch className="search-icon" />
-            <input
-              type="text"
-              placeholder="검색어를 입력하세요"
-              onChange={handleSearch}
-              className="search-input"
-            />
+    <div className="bg-white">
+      <div className="privacy-policy-container !mt-[65px] md:!mt-[84px]">
+        <div className="privacy-policy-header">
+          <div className="header-icon-container">
+            <FaShieldAlt className="shield-icon" />
+            <div className="pulse-ring"></div>
           </div>
+          <h1>개인정보처리방침</h1>
+          <p className="header-subtitle">고객님의 개인정보 보호를 최우선으로 생각합니다</p>
+        </div>
 
-          <nav className="section-nav">
-            {filteredSections.map(([key, section]) => (
-              <button
+        <div className="privacy-policy-content">
+          <aside className="policy-sidebar">
+            <div className="search-container">
+              <FaSearch className="search-icon" />
+              <input
+                type="text"
+                placeholder="검색어를 입력하세요"
+                onChange={handleSearch}
+                className="search-input"
+              />
+            </div>
+
+            <nav className="section-nav">
+              {filteredSections.map(([key, section]) => (
+                <button
+                  key={key}
+                  className={`nav-item ${activeSection === key ? "active" : ""}`}
+                  onClick={() => scrollToSection(key)}
+                >
+                  {section.title}
+                  <FaChevronRight className="nav-arrow" />
+                </button>
+              ))}
+            </nav>
+          </aside>
+
+          <main className="policy-main">
+            {Object.entries(sections).map(([key, section]) => (
+              <section
                 key={key}
-                className={`nav-item ${activeSection === key ? "active" : ""}`}
-                onClick={() => scrollToSection(key)}
+                id={key}
+                className={`policy-section ${activeSection === key ? "active" : ""}`}
               >
-                {section.title}
-                <FaChevronRight className="nav-arrow" />
-              </button>
+                <h2>{section.title}</h2>
+                <div className="section-content">
+                  {section.content.split("\n").map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
             ))}
-          </nav>
-        </aside>
-
-        <main className="policy-main">
-          {Object.entries(sections).map(([key, section]) => (
-            <section
-              key={key}
-              id={key}
-              className={`policy-section ${activeSection === key ? "active" : ""}`}
-            >
-              <h2>{section.title}</h2>
-              <div className="section-content">
-                {section.content.split("\n").map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          ))}
-        </main>
+          </main>
+        </div>
       </div>
     </div>
   );

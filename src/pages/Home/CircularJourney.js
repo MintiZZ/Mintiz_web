@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import IcoNext from "../../image/ico_next.svg";
@@ -12,6 +12,13 @@ import CircularJourneyImage4 from "../../image/circular-journery_step_4.webp";
 function CircularJourney() {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef(null);
+  const titleRef = useRef(null);
+  const buttonsRef = useRef(null);
+  const swiperContainerRef = useRef(null);
+
+  const isTitleInView = useInView(titleRef, { once: false });
+  const isButtonsInView = useInView(buttonsRef, { once: false });
+  const isSwiperInView = useInView(swiperContainerRef, { once: false });
 
   const steps = ["수거", "분류", "연결", "새로운 주인"];
   const slides = [
@@ -49,32 +56,38 @@ function CircularJourney() {
       <div className="px-[20px]">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-[40px] flex items-end justify-between md:mb-[60px]">
-            <h2 className="relative text-[30px] font-bold leading-[42px] md:text-[60px] md:leading-[84px]">
+            <motion.h2
+              ref={titleRef}
+              className="relative text-[30px] font-bold leading-[42px] md:text-[60px] md:leading-[84px]"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
               민티지가 여는 <br />
               <span className="animate-gradient bg-gradient-to-r from-[#00BFB3] to-[#32E38E] bg-clip-text text-transparent">
                 옷의 순환 여정.
               </span>
-            </h2>
+            </motion.h2>
             <div className="hidden justify-end gap-[12px] md:flex">
               <button
+                disabled={activeIndex === 0}
+                className={activeIndex === 0 ? "cursor-not-allowed opacity-20" : ""}
                 onClick={() => {
                   if (swiperRef.current?.swiper) {
                     swiperRef.current.swiper.slidePrev();
                   }
                 }}
-                disabled={activeIndex === 0}
-                className={activeIndex === 0 ? "cursor-not-allowed opacity-20" : ""}
               >
                 <img src={IcoPrev} alt="Previous" className="h-[50px] w-[50px]" />
               </button>
               <button
+                disabled={activeIndex === slides.length - 1}
+                className={activeIndex === slides.length - 1 ? "cursor-not-allowed opacity-20" : ""}
                 onClick={() => {
                   if (swiperRef.current?.swiper) {
                     swiperRef.current.swiper.slideNext();
                   }
                 }}
-                disabled={activeIndex === slides.length - 1}
-                className={activeIndex === slides.length - 1 ? "cursor-not-allowed opacity-20" : ""}
               >
                 <img src={IcoNext} alt="Next" className="h-[50px] w-[50px]" />
               </button>
@@ -83,7 +96,13 @@ function CircularJourney() {
         </div>
         <div className="mx-auto max-w-[1200px]">
           <div className="grid gap-[20px] xl:grid-cols-[auto_1fr] xl:gap-[340px]">
-            <div className="flex gap-[12px] xl:flex-col">
+            <motion.div
+              ref={buttonsRef}
+              className="flex gap-[12px] xl:flex-col"
+              initial={{ opacity: 0, x: -30 }}
+              animate={isButtonsInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
               {steps.map((step, index) => (
                 <button
                   key={index}
@@ -95,13 +114,22 @@ function CircularJourney() {
                   {step}
                 </button>
               ))}
-            </div>
-            <div className="overflow-hidden xl:-mr-[calc((100vw-1200px)/2)]">
+            </motion.div>
+            <motion.div
+              ref={swiperContainerRef}
+              className="overflow-hidden xl:-mr-[calc((100vw-1200px)/2)]"
+              initial={{ opacity: 0, x: 30 }}
+              animate={isSwiperInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
               <Swiper
                 ref={swiperRef}
                 spaceBetween={40}
                 slidesPerView="auto"
-                onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
+                onSlideChange={(swiper) => {
+                  const realIndex = swiper.realIndex;
+                  setActiveIndex(realIndex);
+                }}
                 className="overflow-visible"
               >
                 {slides.map((slide, index) => (
@@ -128,31 +156,31 @@ function CircularJourney() {
               </Swiper>
               <div className="mt-[40px] flex justify-center gap-[12px] md:hidden">
                 <button
+                  disabled={activeIndex === 0}
+                  className={activeIndex === 0 ? "cursor-not-allowed opacity-20" : ""}
                   onClick={() => {
                     if (swiperRef.current?.swiper) {
                       swiperRef.current.swiper.slidePrev();
                     }
                   }}
-                  disabled={activeIndex === 0}
-                  className={activeIndex === 0 ? "cursor-not-allowed opacity-20" : ""}
                 >
-                  <img src={IcoPrev} alt="Previous" className="h-[50px] w-[50px]" />
+                  <img src={IcoPrev} alt="Previous" className="h-[40px] w-[40px]" />
                 </button>
                 <button
+                  disabled={activeIndex === slides.length - 1}
+                  className={
+                    activeIndex === slides.length - 1 ? "cursor-not-allowed opacity-20" : ""
+                  }
                   onClick={() => {
                     if (swiperRef.current?.swiper) {
                       swiperRef.current.swiper.slideNext();
                     }
                   }}
-                  disabled={activeIndex === slides.length - 1}
-                  className={
-                    activeIndex === slides.length - 1 ? "cursor-not-allowed opacity-20" : ""
-                  }
                 >
-                  <img src={IcoNext} alt="Next" className="h-[50px] w-[50px]" />
+                  <img src={IcoNext} alt="Next" className="h-[40px] w-[40px]" />
                 </button>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

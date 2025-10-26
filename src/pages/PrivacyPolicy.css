@@ -377,6 +377,7 @@
     position: relative;
     height: auto;
     flex: none;
+    width: 100%;
   }
 }
 

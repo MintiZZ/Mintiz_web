@@ -7,14 +7,17 @@ import HowToUse from "./pages/HowToUse";
 import Export from "./pages/Export";
 import Terms from "./pages/Terms";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
-
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import ScrollToTop from "./components/ScrollToTop";
 function App() {
   return (
     <HelmetProvider>
       <div className="App">
-        {/* <div className="floating-sphere"></div> */}
-
+        <div className="floating-sphere"></div>
         <Router>
+          <ScrollToTop />
+          <Header />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Contact />} />
@@ -23,6 +26,7 @@ function App() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           </Routes>
+          <Footer />
         </Router>
       </div>
     </HelmetProvider>
