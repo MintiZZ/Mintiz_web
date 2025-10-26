@@ -57,9 +57,11 @@ function CircularFashion() {
               variants={itemVariants}
             >
               옷의 가치를 <br className="hidden lg:block" /> 잇는 <br />
-              <span className="text-[#00BFB3]">순환의 시작.</span>
+              <span className="animate-gradient bg-gradient-to-r from-[#00BFB3] to-[#32E38E] bg-clip-text text-transparent">
+                순환의 시작.
+              </span>
             </motion.h2>
-            <motion.div className="relative font-pretendard z-1" variants={itemVariants}>
+            <motion.div className="z-1 relative font-pretendard" variants={itemVariants}>
               <motion.img
                 src={CircularFashionImage}
                 alt="Circular Fashion"
@@ -78,7 +80,7 @@ function CircularFashion() {
                 className="z-1 relative space-y-[60px] md:space-y-[100px]"
                 variants={containerVariants}
               >
-                <motion.div variants={itemVariants} className="relative z-1">
+                <motion.div variants={itemVariants} className="z-1 relative">
                   <motion.div
                     className="aspect-[1/0.584] rounded-[20px] bg-[url(/src/image/circular-fashion-1.webp)] bg-cover bg-center bg-no-repeat"
                     whileHover={{
@@ -104,7 +106,7 @@ function CircularFashion() {
                     못하는 경우가 많습니다.
                   </motion.p>
                 </motion.div>
-                <motion.div variants={itemVariants} className="relative z-1">
+                <motion.div variants={itemVariants} className="z-1 relative">
                   <motion.div
                     className="aspect-[1/0.584] rounded-[20px] bg-[url(/src/image/circular-fashion-2.webp)] bg-cover bg-center bg-no-repeat"
                     whileHover={{
@@ -127,7 +129,7 @@ function CircularFashion() {
                     무게를 실감하지 못합니다.
                   </motion.p>
                 </motion.div>
-                <motion.div variants={itemVariants} className="relative z-1">
+                <motion.div variants={itemVariants} className="z-1 relative">
                   <motion.div
                     className="aspect-[1/0.584] rounded-[20px] bg-[url(/src/image/circular-fashion-3.webp)] bg-cover bg-center bg-no-repeat"
                     whileHover={{

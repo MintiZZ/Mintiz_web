@@ -12,7 +12,7 @@ function App() {
   return (
     <HelmetProvider>
       <div className="App">
-        <div className="floating-sphere"></div>
+        {/* <div className="floating-sphere"></div> */}
 
         <Router>
           <Routes>

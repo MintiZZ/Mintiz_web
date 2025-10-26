@@ -4,6 +4,7 @@ import Header from "../../components/Header";
 import ScrollDownIcon from "../../image/scroll-down.svg";
 import CircularFashion from "./CircularFashion";
 import NewBeginnings from "./NewBeginnings";
+import CircularJourney from "./CircularJourney";
 
 function Home() {
   const [scrollY, setScrollY] = useState(0);
@@ -124,6 +125,7 @@ function Home() {
       <main>
         <CircularFashion />
         <NewBeginnings />
+        <CircularJourney />
       </main>
     </>
   );

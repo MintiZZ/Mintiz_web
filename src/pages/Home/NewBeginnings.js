@@ -59,7 +59,9 @@ function NewBeginnings() {
               variants={itemVariants}
             >
               헌 옷, <br />
-              <span className="text-[#00BFB3]">새 이야기를 시작하다.</span>
+              <span className="animate-gradient bg-gradient-to-r from-[#00BFB3] to-[#32E38E] bg-clip-text text-transparent">
+                새 이야기를 시작하다.
+              </span>
             </motion.h2>
           </motion.div>
 
