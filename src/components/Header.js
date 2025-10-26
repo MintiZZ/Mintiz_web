@@ -12,18 +12,12 @@ function Header() {
   };
 
   const handleAndroidClick = () => {
-    window.open(
-      "https://play.google.com/store/apps/details?id=com.mintiz.MintiZZ&hl=ko",
-      "_blank"
-    );
+    window.open("https://play.google.com/store/apps/details?id=com.mintiz.MintiZZ&hl=ko", "_blank");
     setShowDownloadButtons(false);
   };
 
   const handleIOSClick = () => {
-    window.open(
-      "https://apps.apple.com/kr/app/%EB%AF%BC%ED%8B%B0%EC%A7%80/id6739610144",
-      "_blank"
-    );
+    window.open("https://apps.apple.com/kr/app/%EB%AF%BC%ED%8B%B0%EC%A7%80/id6739610144", "_blank");
     setShowDownloadButtons(false);
   };
 
@@ -45,7 +39,7 @@ function Header() {
 
   useEffect(() => {
     let ticking = false;
-    
+
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
@@ -68,35 +62,33 @@ function Header() {
 
   return (
     <header
-      className={`px-[20px] md:py-[20px] py-[16px] fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-        isScrolled
-          ? "bg-[#2B2D30]/95 backdrop-blur-md shadow-lg"
-          : "bg-transparent"
+      className={`fixed left-0 right-0 top-0 z-50 px-[20px] py-[16px] transition-all duration-300 ease-out md:py-[20px] ${
+        isScrolled ? "bg-[#2B2D30]/95 shadow-lg backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <nav className="flex justify-between items-center max-w-[1200px] mx-auto">
+      <nav className="mx-auto flex max-w-[1200px] items-center justify-between">
         <Link to="/">
-          <img src={Logo} alt="MintiZ Logo" className="md:h-[40px] h-[30px]" />
+          <img src={Logo} alt="MintiZ Logo" className="h-[30px] md:h-[40px]" />
         </Link>
         <div className="relative" ref={dropdownRef}>
           <button
             onClick={handleDownloadClick}
-            className="bg-[#00BFB3] text-white md:px-[20px] px-[16px] md:py-[10px] py-[8px] rounded-full font-pretendard font-bold leading-[normal] transition-all duration-300 hover:bg-[#009d93] hover:scale-105 hover:shadow-lg transform active:scale-95 md:text-base text-sm"
+            className="transform rounded-full bg-[#00BFB3] px-[16px] py-[8px] font-pretendard text-sm font-bold leading-[normal] text-white transition-all duration-300 hover:scale-105 hover:bg-[#009d93] hover:shadow-lg active:scale-95 md:px-[20px] md:py-[10px] md:text-base"
           >
             수거 신청
           </button>
 
           {showDownloadButtons && (
-            <div className="absolute top-full right-0 mt-[12px] flex flex-col gap-[8px] z-10 animate-[fadeInScale_0.2s_ease-out]">
+            <div className="absolute right-0 top-full z-10 mt-[12px] flex animate-[fadeInScale_0.2s_ease-out] flex-col gap-[8px]">
               <button
                 onClick={handleAndroidClick}
-                className="bg-black text-white md:px-[20px] px-[16px] md:py-[10px] py-[8px] rounded-full font-pretendard font-bold leading-[normal] whitespace-nowrap hover:bg-gray-800 transition-all duration-300 shadow-lg transform hover:scale-105 hover:-translate-y-1 animate-[slideInFromTop_0.3s_ease-out_0.1s_both] active:scale-95 md:text-base text-sm"
+                className="transform animate-[slideInFromTop_0.3s_ease-out_0.1s_both] whitespace-nowrap rounded-full bg-black px-[16px] py-[8px] font-pretendard text-sm font-bold leading-[normal] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-gray-800 active:scale-95 md:px-[20px] md:py-[10px] md:text-base"
               >
                 안드로이드
               </button>
               <button
                 onClick={handleIOSClick}
-                className="bg-black text-white md:px-[20px] px-[16px] md:py-[10px] py-[8px] rounded-full font-pretendard font-bold leading-[normal] whitespace-nowrap hover:bg-gray-800 transition-all duration-300 shadow-lg transform hover:scale-105 hover:-translate-y-1 animate-[slideInFromTop_0.3s_ease-out_0.2s_both] active:scale-95 md:text-base text-sm"
+                className="transform animate-[slideInFromTop_0.3s_ease-out_0.2s_both] whitespace-nowrap rounded-full bg-black px-[16px] py-[8px] font-pretendard text-sm font-bold leading-[normal] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-gray-800 active:scale-95 md:px-[20px] md:py-[10px] md:text-base"
               >
                 iOS 아이폰
               </button>

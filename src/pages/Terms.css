@@ -14,12 +14,11 @@
 }
 
 .terms-header {
-    text-align: center;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #a8e6cf 2%, #81c3b0 27%);
-    color: white;
-  }
-  
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #a8e6cf 2%, #81c3b0 27%);
+  color: white;
+}
 
 .terms-header h1 {
   font-size: 2.5rem;
@@ -168,7 +167,7 @@
   z-index: 100;
   background-color: white;
   padding: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .terms-search-box {
@@ -215,7 +214,7 @@
   margin-top: 4px;
   max-height: 400px;
   overflow-y: auto;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .terms-search-result-item {
@@ -248,10 +247,14 @@
 }
 
 @keyframes highlight {
-  0% { background-color: #fff3cd; }
-  100% { background-color: transparent; }
+  0% {
+    background-color: #fff3cd;
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-} 
+}

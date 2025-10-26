@@ -1,6 +1,6 @@
-import React from 'react';
-import priceImage from '../image/Price.png';
-import usageImage from '../image/Usage.png';
+import React from "react";
+import priceImage from "../image/Price.png";
+import usageImage from "../image/Usage.png";
 
 function HowToUse() {
   return (
@@ -9,13 +9,13 @@ function HowToUse() {
       <section className="price-section">
         <h2 className="section-title">매입 단가 안내</h2>
         <div className="price-content card">
-          <img 
-            src={priceImage} 
-            alt="매입 단가표" 
+          <img
+            src={priceImage}
+            alt="매입 단가표"
             className="price-image"
             onError={(e) => {
-              console.error('Price 이미지 로드 실패');
-              console.log('시도한 경로:', e.target.src);
+              console.error("Price 이미지 로드 실패");
+              console.log("시도한 경로:", e.target.src);
             }}
           />
         </div>
@@ -44,13 +44,13 @@ function HowToUse() {
           </div>
         </div>
         <div className="usage-image-container card">
-          <img 
-            src={usageImage} 
-            alt="이용 방법 안내" 
+          <img
+            src={usageImage}
+            alt="이용 방법 안내"
             className="usage-image"
             onError={(e) => {
-              console.error('Usage 이미지 로드 실패');
-              console.log('시도한 경로:', e.target.src);
+              console.error("Usage 이미지 로드 실패");
+              console.log("시도한 경로:", e.target.src);
             }}
           />
         </div>
@@ -59,4 +59,4 @@ function HowToUse() {
   );
 }
 
-export default HowToUse; 
+export default HowToUse;

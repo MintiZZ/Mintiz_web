@@ -1,58 +1,58 @@
-import React, { useState } from 'react';
-import DatePicker from 'react-datepicker';
+import React, { useState } from "react";
+import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { ko } from 'date-fns/locale'; // 한국어 지원
-import { FaCalendarAlt, FaKey, FaDownload, FaSearch, FaExclamationCircle } from 'react-icons/fa'; // 아이콘 추가
-import { format } from 'date-fns';
+import { ko } from "date-fns/locale"; // 한국어 지원
+import { FaCalendarAlt, FaKey, FaDownload, FaSearch, FaExclamationCircle } from "react-icons/fa"; // 아이콘 추가
+import { format } from "date-fns";
 
 function Export() {
-  const [apiKey, setApiKey] = useState('');
+  const [apiKey, setApiKey] = useState("");
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
-  const [status, setStatus] = useState('reqcomp'); // 'reqcomp'로 초기값
+  const [status, setStatus] = useState("reqcomp"); // 'reqcomp'로 초기값
   const [isDataReady, setIsDataReady] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  
+
   // 에러 상태
   const [errors, setErrors] = useState({
-    apiKey: '',
-    startDate: '',
-    endDate: '',
-    status: ''
+    apiKey: "",
+    startDate: "",
+    endDate: "",
+    status: "",
   });
 
-  const API_ENDPOINT = 'https://www.mintizapp.com/api/export';
+  const API_ENDPOINT = "https://www.mintizapp.com/api/export";
 
   const validateForm = () => {
     let isValid = true;
     const newErrors = {
-      apiKey: '',
-      startDate: '',
-      endDate: '',
-      status: ''
+      apiKey: "",
+      startDate: "",
+      endDate: "",
+      status: "",
     };
 
     // API Key 검증
     if (!apiKey.trim()) {
-      newErrors.apiKey = 'API Key를 입력해주세요';
+      newErrors.apiKey = "API Key를 입력해주세요";
       isValid = false;
     }
 
     // 지난수거가 아닐 때만 날짜 검증
-    if (status !== 'lastcollection') {
+    if (status !== "lastcollection") {
       if (!startDate) {
-        newErrors.startDate = '시작일을 선택해주세요';
+        newErrors.startDate = "시작일을 선택해주세요";
         isValid = false;
       }
       if (!endDate) {
-        newErrors.endDate = '종료일을 선택해주세요';
+        newErrors.endDate = "종료일을 선택해주세요";
         isValid = false;
       }
     }
 
     // 상태 선택 검증
     if (!status) {
-      newErrors.status = '상태를 선택해주세요';
+      newErrors.status = "상태를 선택해주세요";
       isValid = false;
     }
 
@@ -62,7 +62,7 @@ function Export() {
 
   const handleStartDateChange = (date) => {
     setStartDate(date);
-    setErrors(prev => ({...prev, startDate: ''}));
+    setErrors((prev) => ({ ...prev, startDate: "" }));
     if (endDate && date > endDate) {
       setEndDate(date);
     }
@@ -70,90 +70,91 @@ function Export() {
 
   const handleEndDateChange = (date) => {
     setEndDate(date);
-    setErrors(prev => ({...prev, endDate: ''}));
+    setErrors((prev) => ({ ...prev, endDate: "" }));
   };
 
   const handleApiKeyChange = (e) => {
     setApiKey(e.target.value);
-    setErrors(prev => ({...prev, apiKey: ''}));
+    setErrors((prev) => ({ ...prev, apiKey: "" }));
   };
 
   const handleStatusChange = (e) => {
     const newStatus = e.target.value;
     setStatus(newStatus);
-    
+
     // 상태가 변경될 때 날짜 초기화
-    if (newStatus === 'last collection per user') {
+    if (newStatus === "last collection per user") {
       setStartDate(null);
       setEndDate(null);
     }
-    
-    setErrors(prev => ({...prev, status: ''}));
+
+    setErrors((prev) => ({ ...prev, status: "" }));
   };
 
   const handleExport = async () => {
     if (!validateForm()) return;
 
     setIsLoading(true);
-    
+
     try {
       const statusMapping = {
-        'reqcomp': 'sts_reqcomp',       // 수거신청완료
-        'kitdisp': 'sts_kitdisp',       // 키트배송완료
-        'pkdtfix': 'sts_pkdtfix',       // 픽업일 확정
-        'rtnrqst': 'sts_rtnrqst',       // 회수신청완료
-        'colcomp': 'sts_colcomp',       // 입고완료
-        'inscomp': 'sts_inscomp',       // 검수완료
-        'paycomp': 'sts_paycomp',       // 입금완료
-        'lastcollection': 'user_total', // 지난수거
-        'reqcncl': 'sts_reqcncl',       // 취소요청
+        reqcomp: "sts_reqcomp", // 수거신청완료
+        kitdisp: "sts_kitdisp", // 키트배송완료
+        pkdtfix: "sts_pkdtfix", // 픽업일 확정
+        rtnrqst: "sts_rtnrqst", // 회수신청완료
+        colcomp: "sts_colcomp", // 입고완료
+        inscomp: "sts_inscomp", // 검수완료
+        paycomp: "sts_paycomp", // 입금완료
+        lastcollection: "user_total", // 지난수거
+        reqcncl: "sts_reqcncl", // 취소요청
       };
 
       // 지난수거일 때는 key와 searchStatus만 전송
-      const requestBody = status === 'lastcollection' 
-        ? {
-            key: apiKey,
-            searchStatus: statusMapping[status]
-          }
-        : {
-            key: apiKey,
-            searchStatus: statusMapping[status],
-            startDate: format(startDate, 'yyyy-MM-dd'),
-            endDate: format(endDate, 'yyyy-MM-dd'),
-          };
+      const requestBody =
+        status === "lastcollection"
+          ? {
+              key: apiKey,
+              searchStatus: statusMapping[status],
+            }
+          : {
+              key: apiKey,
+              searchStatus: statusMapping[status],
+              startDate: format(startDate, "yyyy-MM-dd"),
+              endDate: format(endDate, "yyyy-MM-dd"),
+            };
 
-      console.log('Request Body:', requestBody);
+      console.log("Request Body:", requestBody);
 
       const response = await fetch(API_ENDPOINT, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'text/csv'
+          "Content-Type": "application/json",
+          Accept: "text/csv",
         },
-        body: JSON.stringify(requestBody)
+        body: JSON.stringify(requestBody),
       });
 
-      console.log('Response Status:', response.status);
-      console.log('Response Headers:', Object.fromEntries(response.headers.entries()));
+      console.log("Response Status:", response.status);
+      console.log("Response Headers:", Object.fromEntries(response.headers.entries()));
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.error('Error Response:', errorText);
+        console.error("Error Response:", errorText);
         throw new Error(`API 요청 실패: ${response.status} ${errorText}`);
       }
 
       const responseText = await response.text();
-      console.log('Response Data (first 1000 chars):', responseText.substring(0, 1000));
+      console.log("Response Data (first 1000 chars):", responseText.substring(0, 1000));
 
       if (!responseText.trim()) {
-        throw new Error('데이터가 없습니다.');
+        throw new Error("데이터가 없습니다.");
       }
 
-      const blob = new Blob(["\ufeff", responseText], { type: 'text/csv;charset=utf-8' });
+      const blob = new Blob(["\ufeff", responseText], { type: "text/csv;charset=utf-8" });
       const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = `mintiz_export_${format(new Date(), 'yyyyMMdd_HHmmss')}.csv`;
+      a.download = `mintiz_export_${format(new Date(), "yyyyMMdd_HHmmss")}.csv`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
@@ -161,8 +162,8 @@ function Export() {
 
       setIsDataReady(true);
     } catch (error) {
-      console.error('Export error:', error);
-      alert(error.message || '데이터 내보내기 중 오류가 발생했습니다.');
+      console.error("Export error:", error);
+      alert(error.message || "데이터 내보내기 중 오류가 발생했습니다.");
     } finally {
       setIsLoading(false);
     }
@@ -176,7 +177,7 @@ function Export() {
   const CustomInput = React.forwardRef(({ value, onClick }, ref) => (
     <button type="button" className="custom-datepicker-input" onClick={onClick} ref={ref}>
       <FaCalendarAlt className="calendar-icon" />
-      <span>{value || '날짜 선택'}</span>
+      <span>{value || "날짜 선택"}</span>
     </button>
   ));
 
@@ -185,9 +186,12 @@ function Export() {
       <div className="export-container">
         <div className="export-header">
           <h1>데이터 내보내기</h1>
-          <p>원하는 기간의 데이터를 조회하고<br /> 다운로드하세요</p>
+          <p>
+            원하는 기간의 데이터를 조회하고
+            <br /> 다운로드하세요
+          </p>
         </div>
-        
+
         <form onSubmit={handleSubmit} className="export-form">
           <div className="form-section">
             <div className="form-group">
@@ -201,7 +205,7 @@ function Export() {
                 value={apiKey}
                 onChange={handleApiKeyChange}
                 placeholder="API Key를 입력하세요"
-                className={`styled-input ${errors.apiKey ? 'error' : ''}`}
+                className={`styled-input ${errors.apiKey ? "error" : ""}`}
               />
               {errors.apiKey && (
                 <div className="error-message">
@@ -212,7 +216,7 @@ function Export() {
           </div>
 
           {/* 날짜 선택 섹션: 지난수거가 아닐 때만 표시 */}
-          {status !== 'lastcollection' && (
+          {status !== "lastcollection" && (
             <div className="form-section date-section">
               <div className="form-group">
                 <label>시작일</label>
@@ -226,7 +230,7 @@ function Export() {
                   locale={ko}
                   customInput={<CustomInput />}
                   placeholderText="시작일 선택"
-                  className={`styled-datepicker ${errors.startDate ? 'error' : ''}`}
+                  className={`styled-datepicker ${errors.startDate ? "error" : ""}`}
                 />
                 {errors.startDate && (
                   <div className="error-message">
@@ -248,7 +252,7 @@ function Export() {
                   locale={ko}
                   customInput={<CustomInput />}
                   placeholderText="종료일 선택"
-                  className={`styled-datepicker ${errors.endDate ? 'error' : ''}`}
+                  className={`styled-datepicker ${errors.endDate ? "error" : ""}`}
                 />
                 {errors.endDate && (
                   <div className="error-message">
@@ -266,7 +270,7 @@ function Export() {
                 id="status"
                 value={status}
                 onChange={handleStatusChange}
-                className={`styled-select ${errors.status ? 'error' : ''}`}
+                className={`styled-select ${errors.status ? "error" : ""}`}
               >
                 <option value="reqcomp">수거신청완료</option>
                 <option value="kitdisp">키트배송완료</option>
@@ -287,9 +291,9 @@ function Export() {
           </div>
 
           <div className="button-section">
-            <button 
-              type="submit" 
-              className={`submit-button ${isLoading ? 'loading' : ''}`}
+            <button
+              type="submit"
+              className={`submit-button ${isLoading ? "loading" : ""}`}
               disabled={isLoading}
             >
               {isLoading ? (

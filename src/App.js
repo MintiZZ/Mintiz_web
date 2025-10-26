@@ -1,22 +1,19 @@
-import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
-import Home from './pages/Home';
-import Contact from './pages/Contact';
-import HowToUse from './pages/HowToUse';
-import Export from './pages/Export';
-import Terms from './pages/Terms';
-import PrivacyPolicy from './pages/PrivacyPolicy';
+import React from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import Home from "./pages/Home";
+import Contact from "./pages/Contact";
+import HowToUse from "./pages/HowToUse";
+import Export from "./pages/Export";
+import Terms from "./pages/Terms";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 function App() {
   return (
     <HelmetProvider>
       <div className="App">
         <div className="floating-sphere"></div>
-        <div className="floating-sphere"></div>
-        <div className="floating-sphere"></div>
-        <div className="floating-sphere"></div>
-        
+
         <Router>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -32,4 +29,4 @@ function App() {
   );
 }
 
-export default App; 
+export default App;

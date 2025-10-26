@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
   const [charCount, setCharCount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -13,13 +13,13 @@ function Contact() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    if (name === 'message') {
+    if (name === "message") {
       if (value.length <= 500) {
         setCharCount(value.length);
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData((prev) => ({ ...prev, [name]: value }));
       }
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
@@ -29,39 +29,39 @@ function Contact() {
     setSubmitStatus(null);
 
     const templateParams = {
-      to_name: 'MintiZ',
+      to_name: "MintiZ",
       from_name: formData.name,
       from_email: formData.email,
       message: formData.message,
       reply_to: formData.email,
-      subject: `[MintiZ 문의] ${formData.name}님의 문의사항`
+      subject: `[MintiZ 문의] ${formData.name}님의 문의사항`,
     };
 
     try {
       const result = await window.emailjs.send(
-'service_xhxqcoo',    // Email Services에서 확인한 Service ID
-        'template_ejyl5vc',   // Email Templates에서 확인한 Template ID
+        "service_xhxqcoo", // Email Services에서 확인한 Service ID
+        "template_ejyl5vc", // Email Templates에서 확인한 Template ID
         templateParams,
-        'j1DLk5TITaqvskJbQ'
+        "j1DLk5TITaqvskJbQ"
       );
 
-      if (result.text === 'OK') {
-        setSubmitStatus('success');
-        setFormData({ name: '', email: '', message: '' });
+      if (result.text === "OK") {
+        setSubmitStatus("success");
+        setFormData({ name: "", email: "", message: "" });
         setCharCount(0);
       } else {
-        setSubmitStatus('error');
+        setSubmitStatus("error");
       }
     } catch (error) {
-      console.error('Email send error:', error);
-      setSubmitStatus('error');
+      console.error("Email send error:", error);
+      setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleKakaoClick = () => {
-    window.open('http://pf.kakao.com/_kWxfdn', '_blank');
+    window.open("http://pf.kakao.com/_kWxfdn", "_blank");
   };
 
   return (
@@ -71,14 +71,12 @@ function Contact() {
         <p className="contact-description">
           MintiZ에 대해 궁금하신 점이 있으시다면 언제든 문의해주세요.
         </p>
-        
-        {submitStatus === 'success' && (
-          <div className="alert success">
-            문의가 성공적으로 전송되었습니다. 감사합니다!
-          </div>
+
+        {submitStatus === "success" && (
+          <div className="alert success">문의가 성공적으로 전송되었습니다. 감사합니다!</div>
         )}
-        
-        {submitStatus === 'error' && (
+
+        {submitStatus === "error" && (
           <div className="alert error">
             문의 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.
           </div>
@@ -122,25 +120,20 @@ function Contact() {
               rows="6"
               required
             />
-            <div className="char-count">
-              {charCount}/500
-            </div>
+            <div className="char-count">{charCount}/500</div>
           </div>
 
-          <button 
-            type="submit" 
-            className={`submit-button ${isSubmitting ? 'submitting' : ''}`}
+          <button
+            type="submit"
+            className={`submit-button ${isSubmitting ? "submitting" : ""}`}
             disabled={isSubmitting}
           >
-            {isSubmitting ? '전송 중...' : '문의하기'}
+            {isSubmitting ? "전송 중..." : "문의하기"}
           </button>
         </form>
 
         <div className="contact-buttons">
-          <button 
-            onClick={handleKakaoClick}
-            className="kakao-button"
-          >
+          <button onClick={handleKakaoClick} className="kakao-button">
             카카오톡으로 문의하기
           </button>
         </div>
@@ -149,4 +142,4 @@ function Contact() {
   );
 }
 
-export default Contact; 
+export default Contact;
